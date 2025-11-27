@@ -16,10 +16,8 @@ public class Dashboard extends javax.swing.JFrame {
      * Creates new form Dashboard
      */
     public Dashboard() {
-        initComponents();
-    
-        
-        this.setLocationRelativeTo(null);
+         initComponents();
+         this.setLocationRelativeTo(null);
     }
 
     /**

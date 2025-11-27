@@ -133,6 +133,7 @@ public class AppointmentSched extends javax.swing.JFrame {
         );
 
         tbl_appointments.setBackground(java.awt.SystemColor.controlShadow);
+        tbl_appointments.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         tbl_appointments.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
