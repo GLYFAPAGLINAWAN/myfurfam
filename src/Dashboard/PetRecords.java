@@ -108,7 +108,7 @@ public class PetRecords extends javax.swing.JFrame {
         jPanel2.setMaximumSize(new java.awt.Dimension(2147483647, 2147483647));
         jPanel2.setPreferredSize(new java.awt.Dimension(800, 500));
 
-        logout_btn.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
+        logout_btn.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         logout_btn.setText("LOGOUT");
         logout_btn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -116,7 +116,7 @@ public class PetRecords extends javax.swing.JFrame {
             }
         });
 
-        back_btn.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
+        back_btn.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         back_btn.setText("BACK");
         back_btn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -124,10 +124,10 @@ public class PetRecords extends javax.swing.JFrame {
             }
         });
 
-        jLabel1.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         jLabel1.setText("Pet Name:");
 
-        jLabel2.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         jLabel2.setText("Species:");
 
         txtSpecies.addActionListener(new java.awt.event.ActionListener() {
@@ -136,7 +136,7 @@ public class PetRecords extends javax.swing.JFrame {
             }
         });
 
-        jLabel3.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         jLabel3.setText("Breed:");
 
         txtAge.addActionListener(new java.awt.event.ActionListener() {
@@ -145,7 +145,7 @@ public class PetRecords extends javax.swing.JFrame {
             }
         });
 
-        add_pet.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        add_pet.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         add_pet.setText("ADD");
         add_pet.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -153,7 +153,7 @@ public class PetRecords extends javax.swing.JFrame {
             }
         });
 
-        update_pet.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        update_pet.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         update_pet.setText("UPDATE");
         update_pet.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -161,7 +161,7 @@ public class PetRecords extends javax.swing.JFrame {
             }
         });
 
-        delete_pet.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        delete_pet.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         delete_pet.setText("DELETE");
         delete_pet.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -169,7 +169,7 @@ public class PetRecords extends javax.swing.JFrame {
             }
         });
 
-        jLabel5.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        jLabel5.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         jLabel5.setText("Age:");
 
         javax.swing.GroupLayout PetFormLayout = new javax.swing.GroupLayout(PetForm);
@@ -228,7 +228,7 @@ public class PetRecords extends javax.swing.JFrame {
         );
 
         tbl_pets.setBackground(java.awt.SystemColor.controlShadow);
-        tbl_pets.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        tbl_pets.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         tbl_pets.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null},
@@ -280,7 +280,7 @@ public class PetRecords extends javax.swing.JFrame {
                 .addComponent(PetForm, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 443, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(16, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -300,9 +300,9 @@ public class PetRecords extends javax.swing.JFrame {
         PetRecords.setLayout(PetRecordsLayout);
         PetRecordsLayout.setHorizontalGroup(
             PetRecordsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 911, Short.MAX_VALUE)
+            .addGap(0, 912, Short.MAX_VALUE)
             .addGroup(PetRecordsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, 911, Short.MAX_VALUE))
+                .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, 912, Short.MAX_VALUE))
         );
         PetRecordsLayout.setVerticalGroup(
             PetRecordsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)

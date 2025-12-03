@@ -4,6 +4,10 @@ import java.awt.event.*;
 import java.sql.*;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
+import com.toedter.calendar.JDateChooser;
+import java.sql.PreparedStatement;
+
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -17,48 +21,18 @@ import javax.swing.table.DefaultTableModel;
 public class Medications extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Medications.class.getName());
-
     /**
      * Creates new form Medications
      */
-    
-     class PetItem {
-        int id;
-        String name;
-
-        PetItem(int id, String name) {
-            this.id = id;
-            this.name = name;
-        }
-
-        @Override
-        public String toString() {
-            return name;
-        }
-    }
-    
-     
-    // VALIDATE IF STRING SHOULD BE NUMBER
-private boolean isNumeric(String value) {
-    if (value == null || value.isEmpty()) return false;
-    try {
-        Double.parseDouble(value);
-        return true;
-    } catch (NumberFormatException e) {
-        return false;
-    }
+private String formatDate(JDateChooser dateChooser) {
+    if (dateChooser.getDate() == null) return null; // allow empty
+    java.time.LocalDate localDate = dateChooser.getDate().toInstant()
+            .atZone(java.time.ZoneId.systemDefault())
+            .toLocalDate();
+    return localDate.toString(); // YYYY-MM-DD
 }
-
 // VALIDATE DATE (YYYY-MM-DD)
-private boolean isValidDate(String date) {
-    if (date == null || date.isEmpty()) return true; // allow empty
-    try {
-        java.time.LocalDate.parse(date);
-        return true;
-    } catch (Exception e) {
-        return false;
-    }
-}
+    // VALIDATE IF STRING SHOULD BE NUMBER
 
 
 
@@ -155,32 +129,44 @@ private boolean isValidDate(String date) {
 
     
     private void clearFields() {
-        medname_txtbox.setText("");
-        species.setText("");
-        breed.setText("");
-        start_datetxtbox.setText("");
-        end_datetxtbox.setText("");
-       
-        if (petComboBox.getItemCount() > 0) petComboBox.setSelectedIndex(0);
-    }
+    medname_txtbox.setText("");
+    species.setText("");
+    breed.setText("");
+    startdate.setDate(null); // clear JDateChooser
+    enddate.setDate(null);   // clear JDateChooser
+
+    if (petComboBox.getItemCount() > 0) 
+        petComboBox.setSelectedIndex(0);
+}
+
 
     private void addTableListener() {
-    tbl_medications.addMouseListener(new java.awt.event.MouseAdapter() {
+        tbl_medications.addMouseListener(new java.awt.event.MouseAdapter() {
         public void mouseClicked(java.awt.event.MouseEvent evt) {
             int row = tbl_medications.getSelectedRow();
             if (row < 0) return;
 
             // get petId from the table model (column 0 in model)
             int petId = (int) tableModel.getValueAt(row, 0);
-String petName = (String) tableModel.getValueAt(row, 1);
+            String petName = (String) tableModel.getValueAt(row, 1);
 
-petComboBox.setSelectedItem(petName);
+         petComboBox.setSelectedItem(petName);
 
-medname_txtbox.setText((String) tableModel.getValueAt(row, 2));
-species.setText((String) tableModel.getValueAt(row, 3));
-breed.setText((String) tableModel.getValueAt(row, 4));
-start_datetxtbox.setText((String) tableModel.getValueAt(row, 5));
-end_datetxtbox.setText((String) tableModel.getValueAt(row, 6));
+    medname_txtbox.setText((String) tableModel.getValueAt(row, 2)); // med_name
+    species.setText((String) tableModel.getValueAt(row, 3));       // dosage
+    breed.setText((String) tableModel.getValueAt(row, 4));         // frequency
+
+// For dates, convert String to Date
+   String start = (String) tableModel.getValueAt(row, 5);
+   String end = (String) tableModel.getValueAt(row, 6);
+
+   if (start != null) startdate.setDate(java.sql.Date.valueOf(start));
+   else startdate.setDate(null);
+
+   if (end != null) enddate.setDate(java.sql.Date.valueOf(end));
+   else enddate.setDate(null);
+
+
 
             
         }
@@ -218,10 +204,10 @@ end_datetxtbox.setText((String) tableModel.getValueAt(row, 6));
         delete_pet = new javax.swing.JButton();
         breed = new javax.swing.JTextField();
         start_datetxt = new javax.swing.JLabel();
-        start_datetxtbox = new javax.swing.JTextField();
-        end_datetxtbox = new javax.swing.JTextField();
         end_datetxt = new javax.swing.JLabel();
         petComboBox = new javax.swing.JComboBox<>();
+        enddate = new com.toedter.calendar.JDateChooser();
+        startdate = new com.toedter.calendar.JDateChooser();
         jScrollPane1 = new javax.swing.JScrollPane();
         tbl_medications = new javax.swing.JTable();
 
@@ -232,7 +218,7 @@ end_datetxtbox.setText((String) tableModel.getValueAt(row, 6));
         jPanel2.setMaximumSize(new java.awt.Dimension(2147483647, 2147483647));
         jPanel2.setPreferredSize(new java.awt.Dimension(800, 500));
 
-        logout_btn.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
+        logout_btn.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         logout_btn.setText("LOGOUT");
         logout_btn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -240,7 +226,7 @@ end_datetxtbox.setText((String) tableModel.getValueAt(row, 6));
             }
         });
 
-        back_btn.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
+        back_btn.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         back_btn.setText("BACK");
         back_btn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -250,15 +236,24 @@ end_datetxtbox.setText((String) tableModel.getValueAt(row, 6));
 
         MedicationsForm.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
 
-        mednametxt.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        mednametxt.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         mednametxt.setText("Medicine Name:");
 
+        medname_txtbox.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
+
+        dosagetxt.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         dosagetxt.setText("Dosage:");
 
-        frequencytxt.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        species.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                speciesActionPerformed(evt);
+            }
+        });
+
+        frequencytxt.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         frequencytxt.setText("Frequency:");
 
-        add_pet.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        add_pet.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         add_pet.setText("ADD");
         add_pet.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -266,7 +261,7 @@ end_datetxtbox.setText((String) tableModel.getValueAt(row, 6));
             }
         });
 
-        update_pet.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        update_pet.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         update_pet.setText("UPDATE");
         update_pet.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -274,7 +269,7 @@ end_datetxtbox.setText((String) tableModel.getValueAt(row, 6));
             }
         });
 
-        delete_pet.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        delete_pet.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         delete_pet.setText("DELETE");
         delete_pet.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -282,12 +277,19 @@ end_datetxtbox.setText((String) tableModel.getValueAt(row, 6));
             }
         });
 
-        start_datetxt.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        breed.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                breedActionPerformed(evt);
+            }
+        });
+
+        start_datetxt.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         start_datetxt.setText("Medication Start:");
 
-        end_datetxt.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        end_datetxt.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         end_datetxt.setText("Medication End:");
 
+        petComboBox.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         petComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         javax.swing.GroupLayout MedicationsFormLayout = new javax.swing.GroupLayout(MedicationsForm);
@@ -297,29 +299,26 @@ end_datetxtbox.setText((String) tableModel.getValueAt(row, 6));
             .addGroup(MedicationsFormLayout.createSequentialGroup()
                 .addGap(27, 27, 27)
                 .addGroup(MedicationsFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(mednametxt)
+                    .addComponent(medname_txtbox, javax.swing.GroupLayout.PREFERRED_SIZE, 281, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(MedicationsFormLayout.createSequentialGroup()
-                        .addComponent(start_datetxtbox, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(MedicationsFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(species, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(dosagetxt)
+                            .addComponent(start_datetxt)
+                            .addComponent(startdate, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(end_datetxtbox, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(MedicationsFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addComponent(mednametxt)
-                        .addGroup(MedicationsFormLayout.createSequentialGroup()
-                            .addComponent(add_pet, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                            .addComponent(update_pet, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                            .addComponent(delete_pet, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addComponent(medname_txtbox, javax.swing.GroupLayout.PREFERRED_SIZE, 281, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGroup(MedicationsFormLayout.createSequentialGroup()
-                            .addGroup(MedicationsFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(species, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(dosagetxt)
-                                .addComponent(start_datetxt))
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                            .addGroup(MedicationsFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(end_datetxt)
-                                .addComponent(frequencytxt)
-                                .addComponent(breed, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                        .addGroup(MedicationsFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(end_datetxt)
+                            .addComponent(frequencytxt)
+                            .addComponent(breed, javax.swing.GroupLayout.DEFAULT_SIZE, 134, Short.MAX_VALUE)
+                            .addComponent(enddate, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                    .addGroup(MedicationsFormLayout.createSequentialGroup()
+                        .addComponent(add_pet, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(update_pet, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(delete_pet, javax.swing.GroupLayout.PREFERRED_SIZE, 87, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(petComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 111, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(27, Short.MAX_VALUE))
         );
@@ -344,20 +343,20 @@ end_datetxtbox.setText((String) tableModel.getValueAt(row, 6));
                 .addGroup(MedicationsFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(start_datetxt)
                     .addComponent(end_datetxt))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(MedicationsFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(start_datetxtbox, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(end_datetxtbox, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(133, 133, 133)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(MedicationsFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(enddate, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(startdate, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(132, 132, 132)
                 .addGroup(MedicationsFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(add_pet, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(update_pet, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(delete_pet, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(37, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         tbl_medications.setBackground(java.awt.SystemColor.controlShadow);
-        tbl_medications.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        tbl_medications.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         tbl_medications.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null, null},
@@ -383,7 +382,7 @@ end_datetxtbox.setText((String) tableModel.getValueAt(row, 6));
                 {null, null, null, null, null, null, null}
             },
             new String [] {
-                "pet_id", "pet_name", "med_name", "dosage", "frequency", "start_date", "end_date"
+                "pet_id", "pet", "medicine", "dosage", "frequency", "start_date", "end_date"
             }
         ) {
             Class[] types = new Class [] {
@@ -420,18 +419,18 @@ end_datetxtbox.setText((String) tableModel.getValueAt(row, 6));
                         .addComponent(back_btn)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(logout_btn))
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 439, Short.MAX_VALUE)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 462, Short.MAX_VALUE)
                     .addComponent(MedicationsForm, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap(36, Short.MAX_VALUE))
+                .addContainerGap(13, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout MedicationsLayout = new javax.swing.GroupLayout(Medications);
         Medications.setLayout(MedicationsLayout);
         MedicationsLayout.setHorizontalGroup(
             MedicationsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 911, Short.MAX_VALUE)
+            .addGap(0, 922, Short.MAX_VALUE)
             .addGroup(MedicationsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, 911, Short.MAX_VALUE))
+                .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, 922, Short.MAX_VALUE))
         );
         MedicationsLayout.setVerticalGroup(
             MedicationsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -499,14 +498,11 @@ end_datetxtbox.setText((String) tableModel.getValueAt(row, 6));
 
     private void update_petActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_update_petActionPerformed
 
-        
-
     int row = tbl_medications.getSelectedRow();
     if (row < 0) {
         JOptionPane.showMessageDialog(this, "Please select a record to update.");
         return;
     }
-     
 
     int oldPetId = (int) tableModel.getValueAt(row, 0);
     String oldMedName = (String) tableModel.getValueAt(row, 2);
@@ -514,50 +510,54 @@ end_datetxtbox.setText((String) tableModel.getValueAt(row, 6));
     String newMedName = medname_txtbox.getText().trim();
     String dosage = species.getText().trim();
     String frequency = breed.getText().trim();
-    String startDate = start_datetxtbox.getText().trim();
-    String endDate = end_datetxtbox.getText().trim();
+    String startDate = formatDate(startdate);
+    String endDate = formatDate(enddate);
+
     if (newMedName.isEmpty()) {
-        
-    JOptionPane.showMessageDialog(this, "Medicine name cannot be empty.");
-    return;
-}
+        JOptionPane.showMessageDialog(this, "Medicine name cannot be empty.");
+        return;
+    }
+    
+    if (dosage.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Dosage name cannot be empty.");
+        return;
+    }
+    
+    if (frequency.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Frequency name cannot be empty.");
+        return;
+    }
+    
+    if (startDate == null || startDate.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Please enter a start date!");
+        return;
+    }
 
-if (!isNumeric(dosage)) {
-    JOptionPane.showMessageDialog(this, "Invalid dosage. Please enter a number.");
-    return;
-}
-
-if (!isValidDate(startDate)) {
-    JOptionPane.showMessageDialog(this, "Invalid start date! Use YYYY-MM-DD.");
-    return;
-}
-
-if (!isValidDate(endDate)) {
-    JOptionPane.showMessageDialog(this, "Invalid end date! Use YYYY-MM-DD.");
-    return;
-}
+    if (endDate == null || endDate.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Please enter an end date!");
+        return;
+    }
+    
 
     String selectedPetName = (String) petComboBox.getSelectedItem();
     Integer newPetId = petNameToId.get(selectedPetName);
 
     try (Connection con = myfurfamily_db.DatabaseConnection.getConnection();
-        PreparedStatement ps = con.prepareStatement(
-            "UPDATE tbl_medications SET pet_id=?, med_name=?, dosage=?, frequency=?, start_date=?, end_date=? " +
-            "WHERE pet_id=? AND med_name=?")) {
+         PreparedStatement ps = con.prepareStatement(
+             "UPDATE tbl_medications SET pet_id=?, med_name=?, dosage=?, frequency=?, start_date=?, end_date=? " +
+             "WHERE pet_id=? AND med_name=?")) {
 
         ps.setInt(1, newPetId);
         ps.setString(2, newMedName);
         ps.setString(3, dosage);
         ps.setString(4, frequency);
-        ps.setString(5, startDate.isEmpty() ? null : startDate);
-        ps.setString(6, endDate.isEmpty() ? null : endDate);
-
+        ps.setString(5, startDate);
+        ps.setString(6, endDate);
         ps.setInt(7, oldPetId);
         ps.setString(8, oldMedName);
 
         ps.executeUpdate();
         JOptionPane.showMessageDialog(this, "Record updated!");
-
         loadMedications();
         clearFields();
 
@@ -571,58 +571,59 @@ if (!isValidDate(endDate)) {
     }//GEN-LAST:event_update_petActionPerformed
 
     private void add_petActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_add_petActionPerformed
-     
-      
-
-    String selectedPetName = (String) petComboBox.getSelectedItem();
-    if (selectedPetName == null || selectedPetName.isEmpty()) {
-        JOptionPane.showMessageDialog(this, "Please select a pet.");
+        String selectedPetName = (String) petComboBox.getSelectedItem();
+          if (selectedPetName == null || selectedPetName.isEmpty()) {
+          JOptionPane.showMessageDialog(this, "Please select a pet.");
         return;
-    }
+      }
 
     Integer petId = petNameToId.get(selectedPetName);
-
     String medName = medname_txtbox.getText().trim();
     String dosage = species.getText().trim();
     String frequency = breed.getText().trim();
-    String startDate = start_datetxtbox.getText().trim();
-    String endDate = end_datetxtbox.getText().trim();
+    String startDate = formatDate(startdate);
+    String endDate = formatDate(enddate);
 
     if (medName.isEmpty()) {
         JOptionPane.showMessageDialog(this, "Medicine name cannot be empty.");
         return;
     }
-    if (!isNumeric(dosage)) {
-    JOptionPane.showMessageDialog(this, "Invalid dosage. Please enter a number.");
-    return;
-}
+    
+    if (dosage.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Dosage name cannot be empty.");
+        return;
+    }
+    
+    if (frequency.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Frequency name cannot be empty.");
+        return;
+    }
+    
+    if (startDate == null || startDate.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Please enter a start date!");
+        return;
+    }
 
-// CHECK DATE FORMAT
-if (!isValidDate(startDate)) {
-    JOptionPane.showMessageDialog(this, "Invalid start date! Use YYYY-MM-DD.");
-    return;
-}
-
-if (!isValidDate(endDate)) {
-    JOptionPane.showMessageDialog(this, "Invalid end date! Use YYYY-MM-DD.");
-    return;
-}
-
+   if (endDate == null || endDate.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Please enter an end date!");
+        return;
+    }
+    
+    
     try (Connection con = myfurfamily_db.DatabaseConnection.getConnection();
-        PreparedStatement ps = con.prepareStatement(
-            "INSERT INTO tbl_medications (pet_id, med_name, dosage, frequency, start_date, end_date) " +
-            "VALUES (?, ?, ?, ?, ?, ?)")) {
+         PreparedStatement ps = con.prepareStatement(
+             "INSERT INTO tbl_medications (pet_id, med_name, dosage, frequency, start_date, end_date) " +
+             "VALUES (?, ?, ?, ?, ?, ?)")) {
 
         ps.setInt(1, petId);
         ps.setString(2, medName);
         ps.setString(3, dosage);
         ps.setString(4, frequency);
-        ps.setString(5, startDate.isEmpty() ? null : startDate);
-        ps.setString(6, endDate.isEmpty() ? null : endDate);
+        ps.setString(5, startDate);  // null-safe
+        ps.setString(6, endDate);    // null-safe
 
         ps.executeUpdate();
         JOptionPane.showMessageDialog(this, "Medication added!");
-
         loadMedications();
         clearFields();
 
@@ -630,7 +631,6 @@ if (!isValidDate(endDate)) {
         e.printStackTrace();
         JOptionPane.showMessageDialog(this, "Error adding record: " + e.getMessage());
     }
-
 
         // TODO add your handling code here:
     }//GEN-LAST:event_add_petActionPerformed
@@ -656,6 +656,14 @@ if (!isValidDate(endDate)) {
         this.dispose();
     }    // TODO add your handling code here:
     }//GEN-LAST:event_logout_btnActionPerformed
+
+    private void breedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_breedActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_breedActionPerformed
+
+    private void speciesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_speciesActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_speciesActionPerformed
      
 
               
@@ -697,7 +705,7 @@ if (!isValidDate(endDate)) {
     private javax.swing.JButton delete_pet;
     private javax.swing.JLabel dosagetxt;
     private javax.swing.JLabel end_datetxt;
-    private javax.swing.JTextField end_datetxtbox;
+    private com.toedter.calendar.JDateChooser enddate;
     private javax.swing.JLabel frequencytxt;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
@@ -707,7 +715,7 @@ if (!isValidDate(endDate)) {
     private javax.swing.JComboBox<String> petComboBox;
     private javax.swing.JTextField species;
     private javax.swing.JLabel start_datetxt;
-    private javax.swing.JTextField start_datetxtbox;
+    private com.toedter.calendar.JDateChooser startdate;
     private javax.swing.JTable tbl_medications;
     private javax.swing.JButton update_pet;
     // End of variables declaration//GEN-END:variables

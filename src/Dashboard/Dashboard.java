@@ -46,7 +46,7 @@ public class Dashboard extends javax.swing.JFrame {
         dashboard.setMinimumSize(new java.awt.Dimension(0, 0));
         dashboard.setPreferredSize(new java.awt.Dimension(800, 500));
 
-        petrecords_btn.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
+        petrecords_btn.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         petrecords_btn.setText("PET RECORDS");
         petrecords_btn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -54,7 +54,7 @@ public class Dashboard extends javax.swing.JFrame {
             }
         });
 
-        petgallery_btn.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
+        petgallery_btn.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         petgallery_btn.setText("PET GALLERY");
         petgallery_btn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -62,7 +62,7 @@ public class Dashboard extends javax.swing.JFrame {
             }
         });
 
-        appointment_btn.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
+        appointment_btn.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         appointment_btn.setText("APPOINTMENT SCHEDULING");
         appointment_btn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -70,7 +70,7 @@ public class Dashboard extends javax.swing.JFrame {
             }
         });
 
-        medications_btn.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
+        medications_btn.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         medications_btn.setText("MEDICATIONS / HEALTH TRACKING");
         medications_btn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -78,15 +78,16 @@ public class Dashboard extends javax.swing.JFrame {
             }
         });
 
-        contacts_btn.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
-        contacts_btn.setText("EMERGENCY CONTACTS & VET INFO");
+        contacts_btn.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        contacts_btn.setText("CONTACTS & VET INFO");
+        contacts_btn.setActionCommand("CONTACTS & VET INFO");
         contacts_btn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 contacts_btnActionPerformed(evt);
             }
         });
 
-        logout_btn.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
+        logout_btn.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         logout_btn.setText("LOGOUT");
         logout_btn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -98,6 +99,10 @@ public class Dashboard extends javax.swing.JFrame {
         dashboard.setLayout(dashboardLayout);
         dashboardLayout.setHorizontalGroup(
             dashboardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, dashboardLayout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(logout_btn)
+                .addGap(25, 25, 25))
             .addGroup(dashboardLayout.createSequentialGroup()
                 .addGroup(dashboardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(dashboardLayout.createSequentialGroup()
@@ -107,17 +112,13 @@ public class Dashboard extends javax.swing.JFrame {
                         .addComponent(appointment_btn, javax.swing.GroupLayout.PREFERRED_SIZE, 231, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(dashboardLayout.createSequentialGroup()
                         .addGap(136, 136, 136)
-                        .addComponent(petgallery_btn, javax.swing.GroupLayout.PREFERRED_SIZE, 227, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(52, 52, 52)
-                        .addComponent(contacts_btn))
-                    .addGroup(dashboardLayout.createSequentialGroup()
-                        .addGap(245, 245, 245)
-                        .addComponent(medications_btn, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(118, 118, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, dashboardLayout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(logout_btn)
-                .addGap(25, 25, 25))
+                        .addGroup(dashboardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(medications_btn, javax.swing.GroupLayout.PREFERRED_SIZE, 503, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(dashboardLayout.createSequentialGroup()
+                                .addComponent(petgallery_btn, javax.swing.GroupLayout.PREFERRED_SIZE, 227, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(52, 52, 52)
+                                .addComponent(contacts_btn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
+                .addGap(120, 120, Short.MAX_VALUE))
         );
         dashboardLayout.setVerticalGroup(
             dashboardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -134,9 +135,9 @@ public class Dashboard extends javax.swing.JFrame {
                         .addGap(4, 4, 4)
                         .addComponent(petgallery_btn, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(contacts_btn, javax.swing.GroupLayout.PREFERRED_SIZE, 77, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(26, 26, 26)
-                .addComponent(medications_btn, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(48, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addComponent(medications_btn, javax.swing.GroupLayout.PREFERRED_SIZE, 73, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(50, Short.MAX_VALUE))
         );
 
         gridBagConstraints = new java.awt.GridBagConstraints();

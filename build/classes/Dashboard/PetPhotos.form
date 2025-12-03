@@ -1,6 +1,23 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 
 <Form version="1.5" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JFrameFormInfo">
+  <NonVisualComponents>
+    <Container class="javax.swing.JDialog" name="jDialog1">
+
+      <Layout>
+        <DimensionLayout dim="0">
+          <Group type="103" groupAlignment="0" attributes="0">
+              <EmptySpace min="0" pref="400" max="32767" attributes="0"/>
+          </Group>
+        </DimensionLayout>
+        <DimensionLayout dim="1">
+          <Group type="103" groupAlignment="0" attributes="0">
+              <EmptySpace min="0" pref="300" max="32767" attributes="0"/>
+          </Group>
+        </DimensionLayout>
+      </Layout>
+    </Container>
+  </NonVisualComponents>
   <Properties>
     <Property name="defaultCloseOperation" type="int" value="3"/>
   </Properties>
@@ -112,6 +129,9 @@
                 </Property>
                 <Property name="text" type="java.lang.String" value="LOGOUT"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="logout_btnActionPerformed"/>
+              </Events>
             </Component>
             <Component class="javax.swing.JButton" name="back_btn">
               <Properties>
@@ -120,62 +140,69 @@
                 </Property>
                 <Property name="text" type="java.lang.String" value="BACK"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="back_btnActionPerformed"/>
+              </Events>
             </Component>
             <Container class="javax.swing.JPanel" name="PhotosForm">
 
               <Layout>
                 <DimensionLayout dim="0">
                   <Group type="103" groupAlignment="0" attributes="0">
-                      <Group type="102" attributes="0">
+                      <Group type="102" alignment="0" attributes="0">
                           <EmptySpace min="-2" pref="28" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" max="-2" attributes="0">
                               <Component id="captiontxt" alignment="0" min="-2" max="-2" attributes="0"/>
                               <Group type="102" alignment="0" attributes="0">
-                                  <Component id="add_reason" min="-2" pref="79" max="-2" attributes="0"/>
+                                  <Component id="addBtn" min="-2" pref="79" max="-2" attributes="0"/>
                                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                  <Component id="update_reason" min="-2" pref="91" max="-2" attributes="0"/>
+                                  <Component id="updateBtn" min="-2" pref="91" max="-2" attributes="0"/>
                                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                  <Component id="delete_reason" max="32767" attributes="0"/>
+                                  <Component id="deleteBtn" max="32767" attributes="0"/>
                               </Group>
-                              <Component id="captiontxtbox" alignment="0" pref="281" max="32767" attributes="0"/>
+                              <Component id="captionField" alignment="0" pref="281" max="32767" attributes="0"/>
                               <Component id="date_addedtxt" alignment="0" min="-2" max="-2" attributes="0"/>
-                              <Component id="date_addedtxtbox" alignment="0" max="32767" attributes="0"/>
+                              <Component id="dateChooser" max="32767" attributes="0"/>
                           </Group>
                           <EmptySpace pref="28" max="32767" attributes="0"/>
                       </Group>
                       <Group type="102" alignment="1" attributes="0">
                           <EmptySpace max="32767" attributes="0"/>
                           <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                              <Component id="pet_id" max="32767" attributes="0"/>
-                              <Component id="photo_path" max="32767" attributes="0"/>
-                              <Component id="jLabel4" alignment="0" min="-2" pref="111" max="-2" attributes="0"/>
+                              <Component id="petComboBox" max="32767" attributes="0"/>
+                              <Component id="photo_path" pref="144" max="32767" attributes="0"/>
                           </Group>
-                          <EmptySpace min="-2" pref="112" max="-2" attributes="0"/>
+                          <EmptySpace min="-2" pref="95" max="-2" attributes="0"/>
+                      </Group>
+                      <Group type="102" alignment="1" attributes="0">
+                          <EmptySpace max="32767" attributes="0"/>
+                          <Component id="photoLabel" min="-2" pref="171" max="-2" attributes="0"/>
+                          <EmptySpace max="32767" attributes="0"/>
                       </Group>
                   </Group>
                 </DimensionLayout>
                 <DimensionLayout dim="1">
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Group type="102" alignment="0" attributes="0">
-                          <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
-                          <Component id="jLabel4" min="-2" pref="88" max="-2" attributes="0"/>
+                          <EmptySpace min="-2" pref="19" max="-2" attributes="0"/>
+                          <Component id="photoLabel" min="-2" pref="141" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
                           <Component id="photo_path" min="-2" max="-2" attributes="0"/>
                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                          <Component id="pet_id" min="-2" max="-2" attributes="0"/>
-                          <EmptySpace type="separate" min="-2" max="-2" attributes="0"/>
+                          <Component id="petComboBox" min="-2" max="-2" attributes="0"/>
+                          <EmptySpace min="-2" pref="14" max="-2" attributes="0"/>
                           <Component id="captiontxt" min="-2" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
-                          <Component id="captiontxtbox" min="-2" pref="72" max="-2" attributes="0"/>
-                          <EmptySpace max="-2" attributes="0"/>
+                          <Component id="captionField" min="-2" pref="46" max="-2" attributes="0"/>
+                          <EmptySpace type="separate" max="-2" attributes="0"/>
                           <Component id="date_addedtxt" min="-2" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
-                          <Component id="date_addedtxtbox" min="-2" pref="30" max="-2" attributes="0"/>
-                          <EmptySpace min="-2" pref="51" max="-2" attributes="0"/>
+                          <Component id="dateChooser" min="-2" pref="30" max="-2" attributes="0"/>
+                          <EmptySpace type="separate" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="3" attributes="0">
-                              <Component id="add_reason" alignment="3" min="-2" pref="31" max="-2" attributes="0"/>
-                              <Component id="update_reason" alignment="3" min="-2" pref="31" max="-2" attributes="0"/>
-                              <Component id="delete_reason" alignment="3" min="-2" pref="31" max="-2" attributes="0"/>
+                              <Component id="addBtn" alignment="3" min="-2" pref="31" max="-2" attributes="0"/>
+                              <Component id="updateBtn" alignment="3" min="-2" pref="31" max="-2" attributes="0"/>
+                              <Component id="deleteBtn" alignment="3" min="-2" pref="31" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace pref="31" max="32767" attributes="0"/>
                       </Group>
@@ -185,44 +212,49 @@
               <SubComponents>
                 <Component class="javax.swing.JLabel" name="captiontxt">
                   <Properties>
-                    <Property name="text" type="java.lang.String" value="Caption"/>
+                    <Property name="text" type="java.lang.String" value="Caption:"/>
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JTextField" name="captiontxtbox">
+                <Component class="javax.swing.JTextField" name="captionField">
                 </Component>
                 <Component class="javax.swing.JLabel" name="date_addedtxt">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Date Added:"/>
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JTextField" name="date_addedtxtbox">
-                </Component>
-                <Component class="javax.swing.JButton" name="add_reason">
+                <Component class="javax.swing.JButton" name="addBtn">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="ADD"/>
                   </Properties>
+                  <Events>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="addBtnActionPerformed"/>
+                  </Events>
                 </Component>
-                <Component class="javax.swing.JButton" name="update_reason">
+                <Component class="javax.swing.JButton" name="updateBtn">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="UPDATE"/>
                   </Properties>
+                  <Events>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="updateBtnActionPerformed"/>
+                  </Events>
                 </Component>
-                <Component class="javax.swing.JButton" name="delete_reason">
+                <Component class="javax.swing.JButton" name="deleteBtn">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="DELETE"/>
                   </Properties>
+                  <Events>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="deleteBtnActionPerformed"/>
+                  </Events>
                 </Component>
                 <Component class="javax.swing.JButton" name="photo_path">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Upload Photo"/>
                   </Properties>
+                  <Events>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="photo_pathActionPerformed"/>
+                  </Events>
                 </Component>
-                <Component class="javax.swing.JButton" name="pet_id">
-                  <Properties>
-                    <Property name="text" type="java.lang.String" value="Select Pet By ID"/>
-                  </Properties>
-                </Component>
-                <Component class="javax.swing.JLabel" name="jLabel4">
+                <Component class="javax.swing.JLabel" name="photoLabel">
                   <Properties>
                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                       <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
@@ -230,6 +262,18 @@
                       </Border>
                     </Property>
                   </Properties>
+                </Component>
+                <Component class="com.toedter.calendar.JDateChooser" name="dateChooser">
+                </Component>
+                <Component class="javax.swing.JComboBox" name="petComboBox">
+                  <Properties>
+                    <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+                      <StringArray count="0"/>
+                    </Property>
+                  </Properties>
+                  <AuxValues>
+                    <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;PetItem&gt;"/>
+                  </AuxValues>
                 </Component>
               </SubComponents>
             </Container>
@@ -246,8 +290,9 @@
                       <Color blue="a0" green="a0" id="Control Shadow" palette="2" red="a0" type="palette"/>
                     </Property>
                     <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
-                      <Table columnCount="5" rowCount="20">
+                      <Table columnCount="6" rowCount="20">
                         <Column editable="true" title="pet_id" type="java.lang.Integer"/>
+                        <Column editable="true" title="pet" type="java.lang.String"/>
                         <Column editable="true" title="photo_id" type="java.lang.Integer"/>
                         <Column editable="true" title="date_added" type="java.lang.String"/>
                         <Column editable="true" title="caption" type="java.lang.String"/>
@@ -256,6 +301,11 @@
                     </Property>
                     <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
                       <TableColumnModel selectionModel="0">
+                        <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
+                          <Title/>
+                          <Editor/>
+                          <Renderer/>
+                        </Column>
                         <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
                           <Title/>
                           <Editor/>

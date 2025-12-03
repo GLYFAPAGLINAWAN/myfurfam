@@ -4,6 +4,16 @@
  */
 package Dashboard;
 
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
+import java.sql.*;
+import java.util.Vector;
+import java.text.SimpleDateFormat;
+import com.toedter.calendar.JDateChooser;
+import java.io.File;
+import java.awt.Image;        
+
+
 /**
  *
  * @author Acer
@@ -11,13 +21,132 @@ package Dashboard;
 public class PetPhotos extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PetPhotos.class.getName());
-
+    
+    private DefaultTableModel tableModel;
+    private Connection conn;
+    private File selectedFile;
     /**
      * Creates new form PetPhotos
      */
     public PetPhotos() {
         initComponents();
+        tableModel = (DefaultTableModel) tbl_pet_photos.getModel();
+        connectDB();
+        loadPets();
+        loadTable();
+        hideIDs();
+        addListeners();
+     
     }
+    
+    private void connectDB() {
+        try {
+            conn = myfurfamily_db.DatabaseConnection.getConnection();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Database connection error: " + e.getMessage());
+        }
+    } 
+    
+    public class PetItem {
+    private int id;
+    private String name;
+
+    public PetItem(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    @Override
+    public String toString() {
+        return name; // This is what will be displayed in the combo box
+    }
+    }
+    
+     private void loadPets() {
+    try {
+        String sql = "SELECT pet_id, pet_name FROM tbl_pets";
+        PreparedStatement pst = conn.prepareStatement(sql);
+        ResultSet rs = pst.executeQuery();
+        petComboBox.removeAllItems();
+        while (rs.next()) {
+            int id = rs.getInt("pet_id");
+            String name = rs.getString("pet_name");
+            petComboBox.addItem(new PetItem(id, name));
+        }
+    } catch (SQLException ex) {
+        JOptionPane.showMessageDialog(this, "Error loading pets: " + ex.getMessage());
+    }
+}
+
+    
+     private void loadTable() {
+        try {
+            tableModel.setRowCount(0);
+            String sql = "SELECT * FROM tbl_pet_photos INNER JOIN tbl_pets ON tbl_pet_photos.pet_id = tbl_pets.pet_id";
+            PreparedStatement pst = conn.prepareStatement(sql);
+            ResultSet rs = pst.executeQuery();
+            while (rs.next()) {
+                Vector<Object> row = new Vector<>();
+                row.add(rs.getInt("pet_id"));           // Hidden
+                row.add(rs.getString("pet_name"));      // Display
+                row.add(rs.getInt("photo_id"));         // Hidden
+                row.add(rs.getDate("date_added"));
+                row.add(rs.getString("caption"));
+                row.add(rs.getString("photo_path"));
+                tableModel.addRow(row);
+            }
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, "Error loading table: " + ex.getMessage());
+        }
+    }
+
+   private void hideIDs() {
+        tbl_pet_photos.getColumnModel().getColumn(0).setMinWidth(0);
+        tbl_pet_photos.getColumnModel().getColumn(0).setMaxWidth(0);
+        tbl_pet_photos.getColumnModel().getColumn(2).setMinWidth(0);
+        tbl_pet_photos.getColumnModel().getColumn(2).setMaxWidth(0);
+    }
+
+    
+    private void tableClick() {
+    int row = tbl_pet_photos.getSelectedRow();
+    if (row >= 0) {
+        captionField.setText(tableModel.getValueAt(row, 4).toString());
+        Object dateValue = tableModel.getValueAt(row, 3);
+    if (dateValue != null) {
+        dateChooser.setDate((java.util.Date) dateValue);
+   } else {
+        dateChooser.setDate(null);
+    }
+
+ 
+        int petId = (int) tableModel.getValueAt(row, 0);
+
+        // Loop through combo box to select the correct pet
+        for (int i = 0; i < petComboBox.getItemCount(); i++) {
+            PetItem item = (PetItem) petComboBox.getItemAt(i);
+            if (item.getId() == petId) {
+                petComboBox.setSelectedIndex(i);
+                break;
+            }
+        }
+
+        // Load photo preview
+        String path = tableModel.getValueAt(row, 5).toString();
+        if (!path.isEmpty()) {
+            setPhotoLabel(new File(path));
+        } else {
+            photoLabel.setIcon(null);
+        }
+    }
+}
+
+
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -29,23 +158,35 @@ public class PetPhotos extends javax.swing.JFrame {
     private void initComponents() {
         java.awt.GridBagConstraints gridBagConstraints;
 
+        jDialog1 = new javax.swing.JDialog();
         PetPhotos = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
         logout_btn = new javax.swing.JButton();
         back_btn = new javax.swing.JButton();
         PhotosForm = new javax.swing.JPanel();
         captiontxt = new javax.swing.JLabel();
-        captiontxtbox = new javax.swing.JTextField();
+        captionField = new javax.swing.JTextField();
         date_addedtxt = new javax.swing.JLabel();
-        date_addedtxtbox = new javax.swing.JTextField();
-        add_reason = new javax.swing.JButton();
-        update_reason = new javax.swing.JButton();
-        delete_reason = new javax.swing.JButton();
+        addBtn = new javax.swing.JButton();
+        updateBtn = new javax.swing.JButton();
+        deleteBtn = new javax.swing.JButton();
         photo_path = new javax.swing.JButton();
-        pet_id = new javax.swing.JButton();
-        jLabel4 = new javax.swing.JLabel();
+        photoLabel = new javax.swing.JLabel();
+        dateChooser = new com.toedter.calendar.JDateChooser();
+        petComboBox = new javax.swing.JComboBox<>();
         jScrollPane1 = new javax.swing.JScrollPane();
         tbl_pet_photos = new javax.swing.JTable();
+
+        javax.swing.GroupLayout jDialog1Layout = new javax.swing.GroupLayout(jDialog1.getContentPane());
+        jDialog1.getContentPane().setLayout(jDialog1Layout);
+        jDialog1Layout.setHorizontalGroup(
+            jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 400, Short.MAX_VALUE)
+        );
+        jDialog1Layout.setVerticalGroup(
+            jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 300, Short.MAX_VALUE)
+        );
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new java.awt.GridBagLayout());
@@ -56,25 +197,53 @@ public class PetPhotos extends javax.swing.JFrame {
 
         logout_btn.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         logout_btn.setText("LOGOUT");
+        logout_btn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                logout_btnActionPerformed(evt);
+            }
+        });
 
         back_btn.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         back_btn.setText("BACK");
+        back_btn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                back_btnActionPerformed(evt);
+            }
+        });
 
-        captiontxt.setText("Caption");
+        captiontxt.setText("Caption:");
 
         date_addedtxt.setText("Date Added:");
 
-        add_reason.setText("ADD");
+        addBtn.setText("ADD");
+        addBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                addBtnActionPerformed(evt);
+            }
+        });
 
-        update_reason.setText("UPDATE");
+        updateBtn.setText("UPDATE");
+        updateBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                updateBtnActionPerformed(evt);
+            }
+        });
 
-        delete_reason.setText("DELETE");
+        deleteBtn.setText("DELETE");
+        deleteBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                deleteBtnActionPerformed(evt);
+            }
+        });
 
         photo_path.setText("Upload Photo");
+        photo_path.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                photo_pathActionPerformed(evt);
+            }
+        });
 
-        pet_id.setText("Select Pet By ID");
-
-        jLabel4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        photoLabel.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         javax.swing.GroupLayout PhotosFormLayout = new javax.swing.GroupLayout(PhotosForm);
         PhotosForm.setLayout(PhotosFormLayout);
@@ -85,78 +254,81 @@ public class PetPhotos extends javax.swing.JFrame {
                 .addGroup(PhotosFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(captiontxt)
                     .addGroup(PhotosFormLayout.createSequentialGroup()
-                        .addComponent(add_reason, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(addBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(update_reason, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(updateBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(delete_reason, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addComponent(captiontxtbox, javax.swing.GroupLayout.DEFAULT_SIZE, 281, Short.MAX_VALUE)
+                        .addComponent(deleteBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(captionField, javax.swing.GroupLayout.DEFAULT_SIZE, 281, Short.MAX_VALUE)
                     .addComponent(date_addedtxt)
-                    .addComponent(date_addedtxtbox))
+                    .addComponent(dateChooser, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap(28, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PhotosFormLayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(PhotosFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(pet_id, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(photo_path, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 111, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(112, 112, 112))
+                    .addComponent(petComboBox, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(photo_path, javax.swing.GroupLayout.DEFAULT_SIZE, 144, Short.MAX_VALUE))
+                .addGap(95, 95, 95))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PhotosFormLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(photoLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 171, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         PhotosFormLayout.setVerticalGroup(
             PhotosFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PhotosFormLayout.createSequentialGroup()
-                .addGap(20, 20, 20)
-                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(19, 19, 19)
+                .addComponent(photoLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(photo_path)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(pet_id)
-                .addGap(18, 18, 18)
+                .addComponent(petComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(14, 14, 14)
                 .addComponent(captiontxt)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(captiontxtbox, javax.swing.GroupLayout.PREFERRED_SIZE, 72, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(captionField, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
                 .addComponent(date_addedtxt)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(date_addedtxtbox, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(51, 51, 51)
+                .addComponent(dateChooser, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
                 .addGroup(PhotosFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(add_reason, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(update_reason, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(delete_reason, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(addBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(updateBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(deleteBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(31, Short.MAX_VALUE))
         );
 
         tbl_pet_photos.setBackground(java.awt.SystemColor.controlShadow);
         tbl_pet_photos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null}
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null}
             },
             new String [] {
-                "pet_id", "photo_id", "date_added", "caption", "photo_path"
+                "pet_id", "pet", "photo_id", "date_added", "caption", "photo_path"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.Integer.class, java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.Object.class
+                java.lang.Integer.class, java.lang.String.class, java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.Object.class
             };
 
             public Class getColumnClass(int columnIndex) {
@@ -224,6 +396,163 @@ public class PetPhotos extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void addBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addBtnActionPerformed
+    if (petComboBox.getSelectedItem() == null || captionField.getText().isEmpty() ||
+            dateChooser.getDate() == null || selectedFile == null) {
+        JOptionPane.showMessageDialog(this, "Complete all fields and upload a photo.");
+        return;
+    }
+
+    try {
+        PetItem selectedPet = (PetItem) petComboBox.getSelectedItem();
+        int petId = selectedPet.getId(); // <-- get the ID directly
+        String caption = captionField.getText();
+        String dateAdded = new SimpleDateFormat("yyyy-MM-dd").format(dateChooser.getDate());
+        String photoPath = selectedFile.getAbsolutePath();
+
+        String sql = "INSERT INTO tbl_pet_photos (pet_id, caption, date_added, photo_path) VALUES (?, ?, ?, ?)";
+        PreparedStatement pst = conn.prepareStatement(sql);
+        pst.setInt(1, petId);
+        pst.setString(2, caption);
+        pst.setString(3, dateAdded);
+        pst.setString(4, photoPath);
+        pst.executeUpdate();
+
+        JOptionPane.showMessageDialog(this, "Photo added successfully!");
+        clearFields();
+        loadTable();
+    } catch (SQLException ex) {
+        JOptionPane.showMessageDialog(this, "Error adding photo: " + ex.getMessage());
+    }
+
+    
+
+        // TODO add your handling code here:
+    }//GEN-LAST:event_addBtnActionPerformed
+
+    private void updateBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_updateBtnActionPerformed
+    int row = tbl_pet_photos.getSelectedRow();
+        if (row == -1) {
+            JOptionPane.showMessageDialog(this, "Select a photo to update.");
+            return;
+        }
+        try {
+            int photoId = (int) tableModel.getValueAt(row, 2);
+            String caption = captionField.getText();
+            String dateAdded = new SimpleDateFormat("yyyy-MM-dd").format(dateChooser.getDate());
+            String photoPath = selectedFile != null ? selectedFile.getAbsolutePath() : tableModel.getValueAt(row, 5).toString();
+
+            String sql = "UPDATE tbl_pet_photos SET caption = ?, date_added = ?, photo_path = ? WHERE photo_id = ?";
+            PreparedStatement pst = conn.prepareStatement(sql);
+            pst.setString(1, caption);
+            pst.setString(2, dateAdded);
+            pst.setString(3, photoPath);
+            pst.setInt(4, photoId);
+            pst.executeUpdate();
+
+            JOptionPane.showMessageDialog(this, "Photo updated successfully!");
+            clearFields();
+            loadTable();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, "Error updating photo: " + ex.getMessage());
+        }
+    
+        // TODO add your handling code here:
+    }//GEN-LAST:event_updateBtnActionPerformed
+
+    private void deleteBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteBtnActionPerformed
+     int row = tbl_pet_photos.getSelectedRow();
+        if (row == -1) {
+            JOptionPane.showMessageDialog(this, "Select a photo to delete.");
+            return;
+        }
+        int confirm = JOptionPane.showConfirmDialog(this, "Are you sure you want to delete this photo?", "Confirm Delete", JOptionPane.YES_NO_OPTION);
+        if (confirm != JOptionPane.YES_OPTION) return;
+
+        try {
+            int photoId = (int) tableModel.getValueAt(row, 2);
+            String sql = "DELETE FROM tbl_pet_photos WHERE photo_id = ?";
+            PreparedStatement pst = conn.prepareStatement(sql);
+            pst.setInt(1, photoId);
+            pst.executeUpdate();
+
+            JOptionPane.showMessageDialog(this, "Photo deleted successfully!");
+            clearFields();
+            loadTable();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, "Error deleting photo: " + ex.getMessage());
+        }
+    }
+
+    private void uploadPhoto() {
+        JFileChooser chooser = new JFileChooser();
+        int result = chooser.showOpenDialog(this);
+        if (result == JFileChooser.APPROVE_OPTION) {
+            selectedFile = chooser.getSelectedFile();
+            setPhotoLabel(selectedFile);
+        }
+
+    
+    // TODO add your handling code here:
+    }//GEN-LAST:event_deleteBtnActionPerformed
+
+    private void photo_pathActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_photo_pathActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_photo_pathActionPerformed
+
+    private void back_btnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_back_btnActionPerformed
+    new Dashboard().setVisible(true); // replace DashboardForm with your actual dashboard class
+    this.dispose();    // TODO add your handling code here:
+    }//GEN-LAST:event_back_btnActionPerformed
+
+    private void logout_btnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logout_btnActionPerformed
+    int choice = javax.swing.JOptionPane.showConfirmDialog(
+            this,
+            "Are you sure you want to logout?",
+            "Logout",
+            javax.swing.JOptionPane.YES_NO_OPTION
+    );
+
+    if (choice == javax.swing.JOptionPane.YES_OPTION) {
+        // Open LoginForm again
+        new Authentication.LoginForm().setVisible(true);
+
+        // Close the Dashboard
+        this.dispose();
+    }    // TODO    // TODO add your handling code here:
+    }//GEN-LAST:event_logout_btnActionPerformed
+
+    
+    private void clearFields() {
+        captionField.setText("");
+        dateChooser.setDate(null);
+        selectedFile = null;
+        photoLabel.setIcon(null);
+    }
+    
+    private void setPhotoLabel(File file) {
+        ImageIcon icon = new ImageIcon(file.getAbsolutePath());
+        int w = photoLabel.getWidth() > 0 ? photoLabel.getWidth() : 100;
+        int h = photoLabel.getHeight() > 0 ? photoLabel.getHeight() : 100;
+        Image img = icon.getImage().getScaledInstance(w, h, Image.SCALE_SMOOTH);
+        photoLabel.setIcon(new ImageIcon(img));
+
+        photoLabel.setIcon(new ImageIcon(img));
+    }
+    
+    private void addListeners() {
+    tbl_pet_photos.getSelectionModel().addListSelectionListener(e -> tableClick());
+
+    photo_path.addActionListener(e -> uploadPhoto()); // Upload Photo button
+}
+
+    
+    
+    
+    
+    
+    
+    
     /**
      * @param args the command line arguments
      */
@@ -252,20 +581,21 @@ public class PetPhotos extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel PetPhotos;
     private javax.swing.JPanel PhotosForm;
-    private javax.swing.JButton add_reason;
+    private javax.swing.JButton addBtn;
     private javax.swing.JButton back_btn;
+    private javax.swing.JTextField captionField;
     private javax.swing.JLabel captiontxt;
-    private javax.swing.JTextField captiontxtbox;
+    private com.toedter.calendar.JDateChooser dateChooser;
     private javax.swing.JLabel date_addedtxt;
-    private javax.swing.JTextField date_addedtxtbox;
-    private javax.swing.JButton delete_reason;
-    private javax.swing.JLabel jLabel4;
+    private javax.swing.JButton deleteBtn;
+    private javax.swing.JDialog jDialog1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JButton logout_btn;
-    private javax.swing.JButton pet_id;
+    private javax.swing.JComboBox<PetItem> petComboBox;
+    private javax.swing.JLabel photoLabel;
     private javax.swing.JButton photo_path;
     private javax.swing.JTable tbl_pet_photos;
-    private javax.swing.JButton update_reason;
+    private javax.swing.JButton updateBtn;
     // End of variables declaration//GEN-END:variables
 }

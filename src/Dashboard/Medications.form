@@ -18,7 +18,7 @@
     <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="0"/>
     <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false"/>
     <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/>
-    <AuxValue name="designerSize" type="java.awt.Dimension" value="-84,-19,0,5,115,114,0,18,106,97,118,97,46,97,119,116,46,68,105,109,101,110,115,105,111,110,65,-114,-39,-41,-84,95,68,20,2,0,2,73,0,6,104,101,105,103,104,116,73,0,5,119,105,100,116,104,120,112,0,0,1,-12,0,0,3,-112"/>
+    <AuxValue name="designerSize" type="java.awt.Dimension" value="-84,-19,0,5,115,114,0,18,106,97,118,97,46,97,119,116,46,68,105,109,101,110,115,105,111,110,65,-114,-39,-41,-84,95,68,20,2,0,2,73,0,6,104,101,105,103,104,116,73,0,5,119,105,100,116,104,120,112,0,0,1,-12,0,0,3,-102"/>
   </AuxValues>
 
   <Layout class="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout"/>
@@ -33,9 +33,9 @@
       <Layout>
         <DimensionLayout dim="0">
           <Group type="103" groupAlignment="0" attributes="0">
-              <EmptySpace min="0" pref="911" max="32767" attributes="0"/>
+              <EmptySpace min="0" pref="922" max="32767" attributes="0"/>
               <Group type="103" rootIndex="1" groupAlignment="0" attributes="0">
-                  <Component id="jPanel2" alignment="0" pref="911" max="32767" attributes="0"/>
+                  <Component id="jPanel2" alignment="0" pref="922" max="32767" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
@@ -92,10 +92,10 @@
                               <EmptySpace type="unrelated" max="-2" attributes="0"/>
                               <Component id="logout_btn" min="-2" max="-2" attributes="0"/>
                           </Group>
-                          <Component id="jScrollPane1" alignment="1" pref="439" max="32767" attributes="0"/>
+                          <Component id="jScrollPane1" alignment="1" pref="462" max="32767" attributes="0"/>
                           <Component id="MedicationsForm" alignment="1" max="32767" attributes="0"/>
                       </Group>
-                      <EmptySpace pref="36" max="32767" attributes="0"/>
+                      <EmptySpace pref="13" max="32767" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
@@ -104,7 +104,7 @@
             <Component class="javax.swing.JButton" name="logout_btn">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="SansSerif" size="12" style="1"/>
+                  <Font name="SansSerif" size="14" style="0"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="LOGOUT"/>
               </Properties>
@@ -115,7 +115,7 @@
             <Component class="javax.swing.JButton" name="back_btn">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="SansSerif" size="12" style="1"/>
+                  <Font name="SansSerif" size="14" style="0"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="BACK"/>
               </Properties>
@@ -136,34 +136,29 @@
                       <Group type="102" alignment="0" attributes="0">
                           <EmptySpace min="-2" pref="27" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
-                              <Group type="102" attributes="0">
-                                  <Component id="start_datetxtbox" min="-2" pref="134" max="-2" attributes="0"/>
+                              <Component id="mednametxt" alignment="0" min="-2" max="-2" attributes="0"/>
+                              <Component id="medname_txtbox" alignment="0" min="-2" pref="281" max="-2" attributes="0"/>
+                              <Group type="102" alignment="0" attributes="0">
+                                  <Group type="103" groupAlignment="0" attributes="0">
+                                      <Component id="species" alignment="0" min="-2" pref="134" max="-2" attributes="0"/>
+                                      <Component id="dosagetxt" alignment="0" min="-2" max="-2" attributes="0"/>
+                                      <Component id="start_datetxt" alignment="0" min="-2" max="-2" attributes="0"/>
+                                      <Component id="startdate" alignment="1" min="-2" pref="134" max="-2" attributes="0"/>
+                                  </Group>
                                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                  <Component id="end_datetxtbox" min="-2" pref="134" max="-2" attributes="0"/>
+                                  <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                                      <Component id="end_datetxt" min="-2" max="-2" attributes="0"/>
+                                      <Component id="frequencytxt" alignment="0" min="-2" max="-2" attributes="0"/>
+                                      <Component id="breed" alignment="0" pref="134" max="32767" attributes="0"/>
+                                      <Component id="enddate" alignment="0" max="32767" attributes="0"/>
+                                  </Group>
                               </Group>
-                              <Group type="103" alignment="0" groupAlignment="0" max="-2" attributes="0">
-                                  <Component id="mednametxt" alignment="0" min="-2" max="-2" attributes="0"/>
-                                  <Group type="102" alignment="0" attributes="0">
-                                      <Component id="add_pet" min="-2" pref="79" max="-2" attributes="0"/>
-                                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                      <Component id="update_pet" min="-2" pref="91" max="-2" attributes="0"/>
-                                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                      <Component id="delete_pet" max="32767" attributes="0"/>
-                                  </Group>
-                                  <Component id="medname_txtbox" alignment="0" min="-2" pref="281" max="-2" attributes="0"/>
-                                  <Group type="102" alignment="0" attributes="0">
-                                      <Group type="103" groupAlignment="0" attributes="0">
-                                          <Component id="species" alignment="0" min="-2" pref="134" max="-2" attributes="0"/>
-                                          <Component id="dosagetxt" alignment="0" min="-2" max="-2" attributes="0"/>
-                                          <Component id="start_datetxt" alignment="0" min="-2" max="-2" attributes="0"/>
-                                      </Group>
-                                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                      <Group type="103" groupAlignment="0" attributes="0">
-                                          <Component id="end_datetxt" min="-2" max="-2" attributes="0"/>
-                                          <Component id="frequencytxt" alignment="0" min="-2" max="-2" attributes="0"/>
-                                          <Component id="breed" alignment="0" min="-2" pref="134" max="-2" attributes="0"/>
-                                      </Group>
-                                  </Group>
+                              <Group type="102" alignment="0" attributes="0">
+                                  <Component id="add_pet" min="-2" pref="79" max="-2" attributes="0"/>
+                                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                  <Component id="update_pet" min="-2" pref="91" max="-2" attributes="0"/>
+                                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                  <Component id="delete_pet" min="-2" pref="87" max="-2" attributes="0"/>
                               </Group>
                               <Component id="petComboBox" alignment="0" min="-2" pref="111" max="-2" attributes="0"/>
                           </Group>
@@ -195,18 +190,18 @@
                               <Component id="start_datetxt" alignment="3" min="-2" max="-2" attributes="0"/>
                               <Component id="end_datetxt" alignment="3" min="-2" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace min="-2" max="-2" attributes="0"/>
-                          <Group type="103" groupAlignment="3" attributes="0">
-                              <Component id="start_datetxtbox" alignment="3" min="-2" pref="30" max="-2" attributes="0"/>
-                              <Component id="end_datetxtbox" alignment="3" min="-2" pref="30" max="-2" attributes="0"/>
+                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                          <Group type="103" groupAlignment="1" attributes="0">
+                              <Component id="enddate" min="-2" pref="30" max="-2" attributes="0"/>
+                              <Component id="startdate" min="-2" pref="30" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace min="-2" pref="133" max="-2" attributes="0"/>
+                          <EmptySpace min="-2" pref="132" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="3" attributes="0">
                               <Component id="add_pet" alignment="3" min="-2" pref="31" max="-2" attributes="0"/>
                               <Component id="update_pet" alignment="3" min="-2" pref="31" max="-2" attributes="0"/>
                               <Component id="delete_pet" alignment="3" min="-2" pref="31" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace pref="37" max="32767" attributes="0"/>
+                          <EmptySpace max="32767" attributes="0"/>
                       </Group>
                   </Group>
                 </DimensionLayout>
@@ -215,24 +210,37 @@
                 <Component class="javax.swing.JLabel" name="mednametxt">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="SansSerif" size="12" style="0"/>
+                      <Font name="SansSerif" size="14" style="0"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Medicine Name:"/>
                   </Properties>
                 </Component>
                 <Component class="javax.swing.JTextField" name="medname_txtbox">
+                  <Properties>
+                    <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                      <Border info="org.netbeans.modules.form.compat2.border.TitledBorderInfo">
+                        <TitledBorder/>
+                      </Border>
+                    </Property>
+                  </Properties>
                 </Component>
                 <Component class="javax.swing.JLabel" name="dosagetxt">
                   <Properties>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="SansSerif" size="14" style="0"/>
+                    </Property>
                     <Property name="text" type="java.lang.String" value="Dosage:"/>
                   </Properties>
                 </Component>
                 <Component class="javax.swing.JTextField" name="species">
+                  <Events>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="speciesActionPerformed"/>
+                  </Events>
                 </Component>
                 <Component class="javax.swing.JLabel" name="frequencytxt">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="SansSerif" size="12" style="0"/>
+                      <Font name="SansSerif" size="14" style="0"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Frequency:"/>
                   </Properties>
@@ -240,7 +248,7 @@
                 <Component class="javax.swing.JButton" name="add_pet">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="SansSerif" size="12" style="0"/>
+                      <Font name="SansSerif" size="14" style="0"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="ADD"/>
                   </Properties>
@@ -251,7 +259,7 @@
                 <Component class="javax.swing.JButton" name="update_pet">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="SansSerif" size="12" style="0"/>
+                      <Font name="SansSerif" size="14" style="0"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="UPDATE"/>
                   </Properties>
@@ -262,7 +270,7 @@
                 <Component class="javax.swing.JButton" name="delete_pet">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="SansSerif" size="12" style="0"/>
+                      <Font name="SansSerif" size="14" style="0"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="DELETE"/>
                   </Properties>
@@ -271,29 +279,31 @@
                   </Events>
                 </Component>
                 <Component class="javax.swing.JTextField" name="breed">
+                  <Events>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="breedActionPerformed"/>
+                  </Events>
                 </Component>
                 <Component class="javax.swing.JLabel" name="start_datetxt">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="SansSerif" size="12" style="0"/>
+                      <Font name="SansSerif" size="14" style="0"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Medication Start:"/>
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JTextField" name="start_datetxtbox">
-                </Component>
-                <Component class="javax.swing.JTextField" name="end_datetxtbox">
-                </Component>
                 <Component class="javax.swing.JLabel" name="end_datetxt">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="SansSerif" size="12" style="0"/>
+                      <Font name="SansSerif" size="14" style="0"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Medication End:"/>
                   </Properties>
                 </Component>
                 <Component class="javax.swing.JComboBox" name="petComboBox">
                   <Properties>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="SansSerif" size="14" style="0"/>
+                    </Property>
                     <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                       <StringArray count="4">
                         <StringItem index="0" value="Item 1"/>
@@ -306,6 +316,10 @@
                   <AuxValues>
                     <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
                   </AuxValues>
+                </Component>
+                <Component class="com.toedter.calendar.JDateChooser" name="enddate">
+                </Component>
+                <Component class="com.toedter.calendar.JDateChooser" name="startdate">
                 </Component>
               </SubComponents>
             </Container>
@@ -322,13 +336,13 @@
                       <Color blue="a0" green="a0" id="Control Shadow" palette="2" red="a0" type="palette"/>
                     </Property>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="SansSerif" size="12" style="0"/>
+                      <Font name="SansSerif" size="14" style="0"/>
                     </Property>
                     <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                       <Table columnCount="7" rowCount="21">
                         <Column editable="true" title="pet_id" type="java.lang.Integer"/>
-                        <Column editable="true" title="pet_name" type="java.lang.String"/>
-                        <Column editable="true" title="med_name" type="java.lang.String"/>
+                        <Column editable="true" title="pet" type="java.lang.String"/>
+                        <Column editable="true" title="medicine" type="java.lang.String"/>
                         <Column editable="true" title="dosage" type="java.lang.String"/>
                         <Column editable="true" title="frequency" type="java.lang.String"/>
                         <Column editable="true" title="start_date" type="java.lang.String"/>
